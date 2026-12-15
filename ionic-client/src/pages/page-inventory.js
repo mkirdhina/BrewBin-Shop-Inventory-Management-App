@@ -1,5 +1,5 @@
 import { getItems, searchItems, filterItems, logout } from '../api.js';
-import { chooseQuery, summarize, stockCounts } from '../lib/query.js';
+import { chooseQuery, summarize, stockCounts, filterByStock } from '../lib/query.js';
 import { formatRange } from '../lib/format.js';
 import { goTo, setSelectedItem, getListView, setListView } from '../state.js';
 import { showError } from '../ui/feedback.js';
@@ -24,6 +24,7 @@ class PageInventory extends HTMLElement {
     const view = getListView(); // restore search / filter after Back
     this.search = view.search;
     this.range = null; // {start, end} when the date filter is on
+    this.stock = view.stock ?? 'all'; // stock tile: 'all' | 'restock' | 'out'
     this.items = [];
     this.loadError = null;
     this.requestId = 0;
@@ -32,7 +33,7 @@ class PageInventory extends HTMLElement {
         <ion-toolbar>
           <ion-title><span class="brand-title"><img src="images/logo.svg" alt="" /> BrewBin</span></ion-title>
           <ion-buttons slot="end">
-            <ion-button class="logout-button" fill="solid" shape="round" color="primary" aria-label="Log out">
+            <ion-button class="logout-button" fill="clear" aria-label="Log out">
               <ion-icon slot="start" name="log-out-outline"></ion-icon> Logout
             </ion-button>
           </ion-buttons>
@@ -50,10 +51,16 @@ class PageInventory extends HTMLElement {
       </ion-header>
       <ion-content>
         <ion-refresher slot="fixed"><ion-refresher-content></ion-refresher-content></ion-refresher>
-        <section class="stock-hero" aria-label="Stock summary">
-          <div class="hero-tile hero-restock"><span class="hero-num" data-count="restock">–</span><span class="hero-label">need restocking</span></div>
-          <div class="hero-tile hero-out"><span class="hero-num" data-count="out">–</span><span class="hero-label">out of stock</span></div>
-          <div class="hero-tile"><span class="hero-num" data-count="total">–</span><span class="hero-label">items</span></div>
+        <section class="stock-tiles" aria-label="Show items by stock">
+          <button type="button" class="stock-tile" data-view="restock" aria-pressed="false">
+            <span class="tile-num" data-count="restock">–</span><span class="tile-label">To restock</span>
+          </button>
+          <button type="button" class="stock-tile" data-view="out" aria-pressed="false">
+            <span class="tile-num" data-count="out">–</span><span class="tile-label">Out of stock</span>
+          </button>
+          <button type="button" class="stock-tile" data-view="all" aria-pressed="false">
+            <span class="tile-num" data-count="total">–</span><span class="tile-label">All items</span>
+          </button>
         </section>
         <p class="list-summary sr-only" aria-live="polite"></p>
         <div class="item-list"></div>
@@ -89,7 +96,13 @@ class PageInventory extends HTMLElement {
     });
     this.querySelector('ion-fab-button').addEventListener('click', () => goTo('/item/new'));
     this.querySelector('.logout-button').addEventListener('click', () => this.logout());
-    this.querySelector('.empty-clear').addEventListener('click', () => (this.loadError ? this.load() : this.clearAll()));
+    this.querySelector('.empty-clear').addEventListener('click', () => this.emptyAction?.());
+    this.querySelectorAll('.stock-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const view = tile.dataset.view;
+        this.setStock(view === this.stock ? 'all' : view); // second tap on a tile shows everything again
+      });
+    });
     this.listEl.addEventListener('item-select', (e) => {
       setSelectedItem(e.detail);
       goTo('/item');
@@ -126,15 +139,22 @@ class PageInventory extends HTMLElement {
     this.listEl.innerHTML = SKELETON.repeat(4);
   }
 
+  setStock(view) {
+    this.stock = view;
+    setListView({ stock: view });
+    this.renderList();
+  }
+
   renderList() {
     this.listEl.innerHTML = '';
-    const hasItems = this.items.length > 0;
-    this.summaryEl.textContent = hasItems ? summarize(this.items) : '';
+    const shown = filterByStock(this.items, this.stock);
+    const hasItems = shown.length > 0;
+    this.summaryEl.textContent = hasItems ? summarize(shown) : '';
     this.renderCounts();
     this.listEl.classList.add('reveal');
     this.emptyEl.hidden = hasItems;
     if (!hasItems) this.renderEmpty();
-    this.items.forEach((item, index) => {
+    shown.forEach((item, index) => {
       const card = document.createElement('item-card');
       card.style.setProperty('--i', Math.min(index, 10)); // stagger the first cards only
       card.item = item;
@@ -147,8 +167,11 @@ class PageInventory extends HTMLElement {
     for (const [key, value] of Object.entries(counts)) {
       this.querySelector(`[data-count="${key}"]`).textContent = String(value);
     }
-    this.querySelector('.hero-out').classList.toggle('has-out', counts.out > 0);
-    this.querySelector('[data-count="total"] + .hero-label').textContent = counts.total === 1 ? 'item' : 'items';
+    this.querySelector('[data-view="restock"]').classList.toggle('has-restock', counts.restock > 0);
+    this.querySelector('[data-view="out"]').classList.toggle('has-out', counts.out > 0);
+    this.querySelectorAll('.stock-tile').forEach((tile) => {
+      tile.setAttribute('aria-pressed', String(tile.dataset.view === this.stock));
+    });
   }
 
   renderEmpty() {
@@ -157,11 +180,20 @@ class PageInventory extends HTMLElement {
     const title = this.emptyEl.querySelector('.empty-title');
     title.textContent = 'No items found';
     const term = chooseQuery({ search: this.search }).term;
+    this.emptyAction = () => this.clearAll();
     if (this.loadError) {
       title.textContent = "Couldn't load stock";
       hint.textContent = this.loadError.message || 'Please try again.';
       clear.textContent = 'Retry';
       clear.hidden = false;
+      this.emptyAction = () => this.load();
+    } else if (this.items.length > 0) {
+      // The list has items, but none match the stock tile.
+      title.textContent = this.stock === 'out' ? 'Nothing is out of stock' : 'Nothing needs restocking';
+      hint.textContent = this.stock === 'out' ? 'Every item has at least 1 left.' : 'Every item has more than 10 left.';
+      clear.textContent = 'Show all items';
+      clear.hidden = false;
+      this.emptyAction = () => this.setStock('all');
     } else if (this.range) {
       hint.textContent = `No items were received during ${formatRange(this.range.start, this.range.end)}.`;
       clear.textContent = 'Clear filter';
@@ -220,7 +252,7 @@ class PageInventory extends HTMLElement {
   }
 
   async logout() {
-    setListView({ search: '', range: null }); // next user starts with the full list
+    setListView({ search: '', range: null, stock: 'all' }); // next user starts with the full list
     try {
       await logout();
     } catch (err) {

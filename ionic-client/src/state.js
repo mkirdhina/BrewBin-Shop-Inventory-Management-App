@@ -10,8 +10,8 @@ export function getSelectedItem() {
   return selectedItem;
 }
 
-// The inventory page is rebuilt on every visit, so its search / date filter live here.
-let listView = { search: '', range: null };
+// The inventory page is rebuilt on every visit, so its search / date filter / stock tile live here.
+let listView = { search: '', range: null, stock: 'all' };
 
 export function setListView(view) {
   listView = { ...listView, ...view };

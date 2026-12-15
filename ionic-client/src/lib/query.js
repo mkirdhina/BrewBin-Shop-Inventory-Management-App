@@ -16,6 +16,13 @@ export function summarize(items) {
   return restock ? `${count} · ${restock} ${restock === 1 ? 'needs' : 'need'} restocking` : count;
 }
 
+/** Items for a stock tile: 'restock' (0–10 left), 'out' (none left) or 'all'. */
+export function filterByStock(items, view) {
+  if (view === 'restock') return items.filter((i) => stockLevel(i.quantity) !== 'ok');
+  if (view === 'out') return items.filter((i) => stockLevel(i.quantity) === 'out');
+  return items;
+}
+
 /** Numbers for the panel above the list. */
 export function stockCounts(items) {
   const levels = items.map((i) => stockLevel(i.quantity));

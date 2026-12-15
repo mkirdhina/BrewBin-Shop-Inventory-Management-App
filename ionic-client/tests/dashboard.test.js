@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { stockCounts } from '../src/lib/query.js';
+import { stockCounts, filterByStock } from '../src/lib/query.js';
 import { categoryTone } from '../src/lib/item-form.js';
 
 describe('stockCounts', () => {
@@ -9,6 +9,20 @@ describe('stockCounts', () => {
   });
   it('is all zeros for an empty list', () => {
     expect(stockCounts([])).toEqual({ total: 0, restock: 0, out: 0 });
+  });
+});
+
+describe('filterByStock', () => {
+  const items = [{ item_id: 1, quantity: 24 }, { item_id: 2, quantity: 10 }, { item_id: 3, quantity: 0 }];
+  const ids = (list) => list.map((i) => i.item_id);
+  it('keeps low and out-of-stock items for "restock"', () => {
+    expect(ids(filterByStock(items, 'restock'))).toEqual([2, 3]);
+  });
+  it('keeps only items with none left for "out"', () => {
+    expect(ids(filterByStock(items, 'out'))).toEqual([3]);
+  });
+  it('keeps everything for "all"', () => {
+    expect(ids(filterByStock(items, 'all'))).toEqual([1, 2, 3]);
   });
 });
 

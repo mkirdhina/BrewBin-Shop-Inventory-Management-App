@@ -28,7 +28,7 @@ describe('<page-inventory>', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     vi.clearAllMocks();
-    setListView({ search: '', range: null });
+    setListView({ search: '', range: null, stock: 'all' });
   });
 
   it('shows a load error with Retry, not "No items found", when the first load fails', async () => {
@@ -55,7 +55,53 @@ describe('<page-inventory>', () => {
     await page.load();
     const count = (k) => page.querySelector(`[data-count="${k}"]`).textContent;
     expect([count('restock'), count('out'), count('total')]).toEqual(['2', '1', '3']);
-    expect(page.querySelector('.hero-out').classList.contains('has-out')).toBe(true);
+    expect(page.querySelector('.stock-tile[data-view="out"]').classList.contains('has-out')).toBe(true);
+  });
+
+  const mixed = () => [item, { ...item, item_id: 2, quantity: 4 }, { ...item, item_id: 3, quantity: 0 }];
+  const shownIds = (page) => [...page.querySelectorAll('item-card')].map((c) => c.item.item_id);
+  const tile = (page, view) => page.querySelector(`.stock-tile[data-view="${view}"]`);
+
+  it('shows only low and out-of-stock items after tapping "Need restocking", and all again on a second tap', async () => {
+    api.getItems.mockResolvedValueOnce(mixed());
+    const page = mountPage();
+    await page.load();
+    tile(page, 'restock').click();
+    expect(shownIds(page)).toEqual([2, 3]);
+    expect(tile(page, 'restock').getAttribute('aria-pressed')).toBe('true');
+    tile(page, 'restock').click();
+    expect(shownIds(page)).toEqual([1, 2, 3]);
+    expect(tile(page, 'all').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('shows only items with none left after tapping "Out of stock"', async () => {
+    api.getItems.mockResolvedValueOnce(mixed());
+    const page = mountPage();
+    await page.load();
+    tile(page, 'out').click();
+    expect(shownIds(page)).toEqual([3]);
+    tile(page, 'all').click();
+    expect(shownIds(page)).toEqual([1, 2, 3]);
+  });
+
+  it('says so, with a way back to all items, when nothing matches the stock filter', async () => {
+    api.getItems.mockResolvedValueOnce([item]);
+    const page = mountPage();
+    await page.load();
+    tile(page, 'out').click();
+    expect(page.querySelector('.empty-state').hidden).toBe(false);
+    expect(page.querySelector('.empty-title').textContent).toBe('Nothing is out of stock');
+    expect(page.querySelector('.empty-clear').textContent).toBe('Show all items');
+    page.querySelector('.empty-clear').click();
+    expect(shownIds(page)).toEqual([1]);
+  });
+
+  it('keeps the stock filter after coming back from another page', async () => {
+    api.getItems.mockResolvedValueOnce(mixed());
+    setListView({ stock: 'out' });
+    const page = mountPage();
+    await page.load();
+    expect(shownIds(page)).toEqual([3]);
   });
 
   it('tints each card photo by category', async () => {
