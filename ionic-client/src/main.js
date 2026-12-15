@@ -8,12 +8,22 @@ import './theme/variables.css';
 import './theme/app.css';
 
 import { setupIonic } from './ionic.js';
+import { onUnauthorized } from './api.js';
+import { goTo } from './state.js';
+import { showToast } from './ui/feedback.js';
+import './components/item-card.js';
+import './pages/page-login.js';
 
 setupIonic();
 
+// Any inventory call that finds the PHP session gone sends the user back to Login.
+onUnauthorized(() => {
+  showToast('Session ended, please log in again', 'warning');
+  goTo('/login', 'root');
+});
+
 // Placeholder pages; replaced task by task.
 for (const [tag, name] of [
-  ['page-login', 'Login'],
   ['page-inventory', 'Inventory'],
   ['page-item-detail', 'Item'],
   ['page-item-form', 'Item form'],

@@ -33,6 +33,121 @@ ion-title {
   color: var(--ion-color-secondary-tint);
 }
 
+/* ---------- Login ---------- */
+.login-content {
+  --background: linear-gradient(170deg, #4f7d45 0%, #4f7d45 34%, #fbf6ee 34.1%);
+}
+
+.login-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 56px 20px 32px;
+}
+
+.login-brand {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.login-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  background: #fbf6ee;
+}
+
+.login-brand h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 12px 0 2px;
+}
+
+.login-brand p {
+  margin: 0;
+  opacity: 0.92;
+}
+
+.login-card {
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: 20px 8px 16px;
+  box-shadow: 0 10px 30px rgba(111, 78, 55, 0.16);
+}
+
+.login-card ion-list {
+  background: transparent;
+}
+
+.login-card ion-item {
+  --background: transparent;
+  margin-top: 6px;
+}
+
+.login-button {
+  margin: 18px 12px 4px;
+  --border-radius: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Item card ---------- */
+.item-card {
+  margin: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(111, 78, 55, 0.12);
+}
+
+.item-card-row {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  align-items: center;
+}
+
+.item-card-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--brew-cream-dark);
+  flex-shrink: 0;
+}
+
+.item-card-body {
+  min-width: 0;
+}
+
+.item-card-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ion-text-color);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.item-card-meta {
+  margin: 0 0 8px;
+  color: var(--brew-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Stock badge ---------- */
+.stock-badge {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.stock-qty {
+  font-weight: 800;
+}
+
+.stock-text {
+  font-weight: 600;
+  opacity: 0.95;
+}
+
 .empty-state h2 {
   color: var(--ion-text-color);
   font-size: 1.15rem;

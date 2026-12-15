@@ -57,9 +57,11 @@ export function setupIonic() {
     'cafe-outline': cafeOutline, 'layers-outline': layersOutline,
   });
   [
-    app, router, route, routeRedirect, routerOutlet, header, toolbar, title, buttons, button,
+    app, route, routeRedirect, routerOutlet, header, toolbar, title, buttons, button,
     backButton, content, footer, input, inputPasswordToggle, item, label, list, note, text,
     searchbar, card, cardContent, badge, chip, icon, fab, fabButton, refresher, refresherContent,
     skeletonText, spinner, toast, alert, modal, datetime, datetimeButton, select, selectOption,
+    // Router last: its first navigation needs the outlet and routes already registered.
+    router,
   ].forEach((define) => define());
 }
