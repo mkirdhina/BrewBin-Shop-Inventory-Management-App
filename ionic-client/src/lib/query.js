@@ -15,3 +15,13 @@ export function summarize(items) {
   const restock = items.filter((i) => stockLevel(i.quantity) !== 'ok').length;
   return restock ? `${count} · ${restock} ${restock === 1 ? 'needs' : 'need'} restocking` : count;
 }
+
+/** Numbers for the panel above the list. */
+export function stockCounts(items) {
+  const levels = items.map((i) => stockLevel(i.quantity));
+  return {
+    total: items.length,
+    restock: levels.filter((l) => l !== 'ok').length,
+    out: levels.filter((l) => l === 'out').length,
+  };
+}

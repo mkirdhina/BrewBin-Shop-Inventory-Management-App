@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/space-grotesk": "^5.3.1",
     "@ionic/core": "^9.1.0",
     "ionicons": "^8.1.1"
   },

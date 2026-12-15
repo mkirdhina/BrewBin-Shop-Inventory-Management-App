@@ -4,6 +4,7 @@ import { getSelectedItem, goTo } from '../state.js';
 import { confirmDelete, showError, showToast } from '../ui/feedback.js';
 import { PLACEHOLDER_IMAGE } from '../mock-data.js';
 import '../components/stock-badge.js';
+import { categoryTone } from '../lib/item-form.js';
 
 class PageItemDetail extends HTMLElement {
   connectedCallback() {
@@ -24,7 +25,7 @@ class PageItemDetail extends HTMLElement {
         </ion-toolbar>
       </ion-header>
       <ion-content>
-        <img class="detail-img" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.item_name)}" />
+        <img class="detail-img tone-${categoryTone(item.category)}" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.item_name)}" />
         <div class="detail-body">
           <h1 class="detail-name">${escapeHtml(item.item_name)}</h1>
           <stock-badge quantity="${Number(item.quantity)}" unit="${escapeHtml(item.unit)}"></stock-badge>

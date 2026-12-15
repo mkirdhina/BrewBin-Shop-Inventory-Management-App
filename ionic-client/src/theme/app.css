@@ -1,11 +1,50 @@
-/* App-wide styles shared by pages and components. */
+/* App-wide styles shared by pages and components ("dark roast" look). */
+:root {
+  color-scheme: dark; /* native date pickers and scrollbars match the dark app */
+}
+
 ion-toolbar {
   --border-width: 0;
 }
 
+ion-header {
+  box-shadow: none;
+}
+
+ion-header::after {
+  display: none;
+}
+
 ion-title {
-  font-weight: 800;
-  letter-spacing: 0.3px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+ion-button {
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Outlined inputs on dark: filled field, visible edge, gold when focused. */
+ion-input[fill='outline'],
+ion-select[fill='outline'] {
+  --background: var(--brew-roast-2);
+  --border-color: var(--brew-line);
+  --border-radius: 12px;
+  --highlight-color-focused: var(--ion-color-primary);
+  --placeholder-color: var(--ion-placeholder-color);
+  --placeholder-opacity: 1;
+  color: var(--brew-crema);
 }
 
 /* Outlined inputs float their label on the top border; leave room so it is not clipped. */
@@ -14,71 +53,84 @@ ion-item ion-select[fill='outline'] {
   margin-top: 8px;
 }
 
+ion-input-password-toggle {
+  color: var(--brew-gold);
+}
+
 .field-error {
   display: block;
-  color: var(--ion-color-danger);
+  color: #ff8a73;
   font-size: 0.85rem;
   padding: 4px 16px 0;
 }
 
 .form-message {
-  color: var(--ion-color-danger);
+  color: #ff8a73;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   margin: 12px 0 0;
 }
 
 .empty-state {
   text-align: center;
-  padding: 48px 24px;
+  padding: 40px 24px;
   color: var(--brew-muted);
 }
 
 .empty-state ion-icon {
   font-size: 56px;
-  color: var(--ion-color-secondary-tint);
+  color: var(--brew-gold);
+}
+
+.empty-state h2 {
+  color: var(--brew-crema);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 12px 0 4px;
 }
 
 /* ---------- Login ---------- */
 .login-content {
-  --background: linear-gradient(170deg, #4f7d45 0%, #4f7d45 34%, #fbf6ee 34.1%);
+  --background: radial-gradient(120% 60% at 50% 0%, #4a2c1c 0%, var(--brew-roast) 70%);
 }
 
 .login-wrap {
   max-width: 420px;
   margin: 0 auto;
-  padding: 56px 20px 32px;
+  padding: 52px 18px 32px;
 }
 
 .login-brand {
   text-align: center;
-  color: #fff;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 .login-logo {
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(255, 255, 255, 0.35);
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  box-shadow: 0 0 0 4px var(--brew-roast), 0 0 0 6px var(--brew-gold), 0 16px 34px rgba(0, 0, 0, 0.45);
 }
 
 .login-brand h1 {
-  font-size: 2rem;
-  font-weight: 800;
-  margin: 12px 0 2px;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  color: var(--brew-crema);
+  margin: 18px 0 2px;
 }
 
 .login-brand p {
   margin: 0;
-  opacity: 0.92;
+  color: var(--brew-muted);
 }
 
 .login-card {
-  background: #fffdf9;
-  border-radius: 20px;
-  padding: 20px 8px 16px;
-  box-shadow: 0 10px 30px rgba(111, 78, 55, 0.16);
+  background: var(--brew-roast-2);
+  border: 1px solid var(--brew-roast-3);
+  border-radius: 22px;
+  padding: 18px 8px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 .login-card ion-list {
@@ -87,32 +139,125 @@ ion-item ion-select[fill='outline'] {
 
 .login-card ion-item {
   --background: transparent;
-  margin-top: 6px;
+  margin-top: 4px;
+}
+
+.login-card ion-input[fill='outline'] {
+  --background: var(--brew-roast);
 }
 
 .login-button {
   margin: 18px 12px 4px;
-  --border-radius: 12px;
-  font-weight: 700;
+  height: 54px;
+  --border-radius: 14px;
+  --box-shadow: 0 8px 20px rgba(242, 177, 52, 0.28);
+  font-size: 1.05rem;
 }
 
-/* ---------- Inventory ---------- */
+/* ---------- Account pages (login links, register, forgot password) ---------- */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px;
+}
+
+.text-link {
+  --color: var(--brew-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 12px 10px;
+  color: var(--brew-muted);
+  font-size: 0.85rem;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--brew-roast-3);
+}
+
+.register-link {
+  margin: 0 12px 4px;
+  height: 50px;
+  --border-radius: 14px;
+  --border-width: 2px;
+  --border-color: var(--brew-gold);
+  --color: var(--brew-gold);
+}
+
+.account-content {
+  --background: var(--ion-background-color);
+}
+
+.account-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 10px 16px 32px;
+}
+
+.account-intro {
+  color: var(--brew-muted);
+  text-align: center;
+  margin: 4px 12px 18px;
+  line-height: 1.5;
+}
+
+.account-badge {
+  width: 68px;
+  height: 68px;
+  margin: 8px auto 6px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--brew-gold);
+  color: var(--brew-ink);
+  font-size: 32px;
+}
+
+.account-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: var(--brew-muted);
+  margin-top: 16px;
+}
+
+/* ---------- Inventory header ---------- */
 .brand-title {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  font-size: 1.3rem;
 }
 
 .brand-title img {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.logout-button {
+  --background: var(--brew-gold);
+  --background-activated: var(--ion-color-primary-shade);
+  --color: var(--brew-ink);
+  --padding-start: 12px;
+  --padding-end: 14px;
+  --box-shadow: none;
+  height: 36px;
+  margin-right: 8px;
 }
 
 .search-toolbar {
   --padding-top: 0;
-  --padding-bottom: 8px;
+  --padding-bottom: 6px;
 }
 
 .search-row {
@@ -123,16 +268,22 @@ ion-item ion-select[fill='outline'] {
 }
 
 .search-row ion-searchbar {
-  --background: #fffdf9;
-  --color: var(--ion-text-color);
+  --background: var(--brew-roast-2);
+  --color: var(--brew-crema);
+  --placeholder-color: var(--ion-placeholder-color);
+  --placeholder-opacity: 1;
   --icon-color: var(--brew-muted);
-  --border-radius: 12px;
+  --clear-button-color: var(--brew-muted);
+  --border-radius: 14px;
+  --box-shadow: inset 0 0 0 1px var(--brew-roast-3);
   padding-bottom: 0;
 }
 
 .filter-button {
-  --border-radius: 12px;
-  height: 42px;
+  --border-radius: 14px;
+  --box-shadow: inset 0 0 0 1px var(--brew-line);
+  --color: var(--brew-gold);
+  height: 44px;
   margin: 0;
 }
 
@@ -141,23 +292,67 @@ ion-item ion-select[fill='outline'] {
 }
 
 .active-filter ion-chip {
-  --background: #fbf6ee;
-  --color: var(--ion-color-secondary);
+  --background: var(--brew-gold);
+  --color: var(--brew-ink);
   font-weight: 700;
   margin: 0;
 }
 
-.list-summary {
-  margin: 14px 18px 2px;
+/* ---------- Stock panel above the list ---------- */
+.stock-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px;
+  margin: 10px 14px 4px;
+}
+
+.hero-tile {
+  background: var(--brew-roast-2);
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hero-num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--brew-crema);
+}
+
+.hero-label {
+  font-size: 0.78rem;
   color: var(--brew-muted);
-  font-size: 0.9rem;
-  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-restock {
+  background: var(--brew-gold);
+}
+
+.hero-restock .hero-num {
+  font-size: 2.6rem;
+  color: var(--brew-ink);
+}
+
+.hero-restock .hero-label {
+  color: #5a3a16;
+  font-weight: 700;
+}
+
+.hero-out.has-out .hero-num {
+  color: #ff8a73;
 }
 
 .skeleton-img {
-  width: 88px;
-  height: 88px;
-  border-radius: 12px;
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
   margin: 0;
 }
 
@@ -165,7 +360,105 @@ ion-item ion-select[fill='outline'] {
   height: 88px;
 }
 
+ion-fab-button {
+  --background: var(--brew-gold);
+  --background-activated: var(--ion-color-primary-shade);
+  --color: var(--brew-ink);
+  --box-shadow: 0 10px 24px rgba(242, 177, 52, 0.35);
+  width: 62px;
+  height: 62px;
+}
+
+/* ---------- Item card ---------- */
+.item-card {
+  --background: var(--brew-crema);
+  --color: var(--brew-ink);
+  margin: 10px 14px;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.item-card-row {
+  display: flex;
+  gap: 14px;
+  padding: 10px;
+  align-items: center;
+}
+
+.item-card-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #e3d2ba;
+  flex-shrink: 0;
+}
+
+.item-card-body {
+  min-width: 0;
+}
+
+.item-card-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brew-ink);
+  margin: 0 0 2px;
+  line-height: 1.25;
+}
+
+.item-card-meta {
+  margin: 0 0 8px;
+  color: #7a5e48;
+  font-size: 0.9rem;
+}
+
+/* Photo tiles tinted by category, so the list scans by colour. */
+img.tone-tea { background: #cfe3bd; }
+img.tone-coffee { background: #e3c7a8; }
+img.tone-syrup { background: #f2c6cf; }
+img.tone-pack { background: #c8d7ea; }
+img.tone-other { background: #e3d2ba; }
+
+/* One orchestrated moment: cards pour in when the list arrives. */
+.item-list.reveal item-card {
+  display: block;
+  animation: pour-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes pour-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-list.reveal item-card {
+    animation: none;
+  }
+}
+
+/* ---------- Stock badge ---------- */
+.stock-badge {
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.stock-qty {
+  font-weight: 700;
+}
+
+.stock-text {
+  font-weight: 500;
+}
+
 /* ---------- Date filter sheet ---------- */
+ion-modal {
+  --background: var(--brew-roast-2);
+}
+
 .sheet {
   padding: 22px 12px 16px;
 }
@@ -174,9 +467,13 @@ ion-item ion-select[fill='outline'] {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 1.2rem;
+  font-weight: 700;
   margin: 0 16px 4px;
+}
+
+.sheet-title ion-icon {
+  color: var(--brew-gold);
 }
 
 .sheet-help {
@@ -192,10 +489,19 @@ ion-item ion-select[fill='outline'] {
   --background: transparent;
 }
 
+.sheet ion-input[fill='outline'] {
+  --background: var(--brew-roast);
+}
+
 .sheet-actions {
   display: flex;
   gap: 10px;
   margin: 16px 16px 0;
+}
+
+.sheet-actions ion-button {
+  height: 48px;
+  --border-radius: 14px;
 }
 
 .sheet-actions .sheet-apply {
@@ -205,10 +511,12 @@ ion-item ion-select[fill='outline'] {
 /* ---------- Item detail ---------- */
 .detail-img {
   display: block;
-  width: 100%;
+  width: calc(100% - 28px);
+  margin: 6px 14px 0;
+  border-radius: 24px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: var(--brew-cream-dark);
+  background: #e3d2ba;
 }
 
 .detail-body {
@@ -216,45 +524,80 @@ ion-item ion-select[fill='outline'] {
 }
 
 .detail-name {
-  font-size: 1.45rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.6px;
   margin: 0 0 10px;
 }
 
 .detail-list {
   margin-top: 18px;
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
+  background: var(--brew-roast-2);
+  padding: 4px 0;
+}
+
+.detail-list ion-item {
+  --border-color: var(--brew-roast-3);
 }
 
 .detail-list ion-icon {
-  color: var(--ion-color-primary);
+  color: var(--brew-gold);
+}
+
+.detail-list ion-label {
+  color: var(--brew-muted);
 }
 
 .detail-list ion-note {
-  color: var(--ion-text-color);
+  color: var(--brew-crema);
   font-weight: 700;
   font-size: 1rem;
 }
 
 .detail-footer ion-toolbar {
-  --background: #fffdf9;
+  --background: var(--brew-roast);
 }
 
 .detail-actions {
   display: flex;
   gap: 10px;
-  padding: 4px 10px;
+  padding: 6px 10px;
 }
 
 .detail-actions ion-button {
   flex: 1;
-  height: 46px;
-  font-weight: 700;
+  height: 50px;
+  --border-radius: 14px;
 }
 
-.alert-delete {
-  color: var(--ion-color-danger) !important;
+.detail-actions .delete-button {
+  --border-width: 2px;
+  --color: #ff8a73;
+  --border-color: #ff8a73;
+}
+
+ion-alert {
+  --background: var(--brew-roast-2);
+}
+
+ion-alert .alert-title {
+  color: var(--brew-crema) !important;
+}
+
+ion-alert .alert-message {
+  color: var(--brew-muted) !important;
+}
+
+ion-alert .alert-button {
+  color: var(--brew-crema) !important;
+  font-weight: 700;
+  text-transform: none !important;
+}
+
+ion-alert .alert-button.alert-delete {
+  color: #ff8a73 !important;
 }
 
 /* ---------- Item form ---------- */
@@ -266,18 +609,26 @@ ion-item ion-select[fill='outline'] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 8px 16px 0;
 }
 
 .photo-preview {
   width: 180px;
   height: 180px;
-  border-radius: 18px;
+  border-radius: 24px;
   object-fit: cover;
-  background: var(--brew-cream-dark);
-  box-shadow: 0 6px 18px rgba(111, 78, 55, 0.15);
+  background: #e3d2ba;
+  box-shadow: 0 0 0 4px var(--brew-roast), 0 0 0 6px var(--brew-roast-3);
   cursor: pointer;
+}
+
+.photo-button {
+  --background: var(--brew-roast-2);
+  --color: var(--brew-gold);
+  --border-radius: 14px;
+  --box-shadow: inset 0 0 0 1.5px var(--brew-gold);
+  height: 44px;
 }
 
 .photo-error {
@@ -298,166 +649,17 @@ ion-item ion-select[fill='outline'] {
   grid-template-columns: 1fr 1fr;
 }
 
-/* ---------- Item card ---------- */
-.item-card {
-  margin: 10px 14px;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(111, 78, 55, 0.12);
+ion-footer ion-toolbar {
+  --background: var(--brew-roast);
 }
 
-.item-card-row {
-  display: flex;
-  gap: 14px;
-  padding: 12px;
-  align-items: center;
+ion-footer ion-button[fill='solid'] {
+  height: 52px;
+  --border-radius: 14px;
 }
 
-.item-card-img {
-  width: 88px;
-  height: 88px;
-  border-radius: 12px;
-  object-fit: cover;
-  background: var(--brew-cream-dark);
-  flex-shrink: 0;
-}
-
-.item-card-body {
-  min-width: 0;
-}
-
-.item-card-name {
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--ion-text-color);
-  margin: 0 0 4px;
-  line-height: 1.25;
-}
-
-.item-card-meta {
-  margin: 0 0 8px;
-  color: var(--brew-muted);
-  font-size: 0.92rem;
-}
-
-/* ---------- Stock badge ---------- */
-.stock-badge {
-  font-size: 0.9rem;
-  padding: 6px 10px;
-  border-radius: 999px;
-}
-
-.stock-qty {
-  font-weight: 800;
-}
-
-.stock-text {
-  font-weight: 600;
-  opacity: 0.95;
-}
-
-.empty-state h2 {
-  color: var(--ion-text-color);
-  font-size: 1.15rem;
-  margin: 12px 0 4px;
-}
-
-/* ---------- Account pages (login links, register, forgot password) ---------- */
-.forgot-row {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 8px;
-}
-
-.text-link {
-  --color: var(--ion-color-primary);
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.or-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 12px 10px;
-  color: var(--brew-muted);
-  font-size: 0.85rem;
-}
-
-.or-divider::before,
-.or-divider::after {
-  content: '';
-  flex: 1;
-  border-top: 1px solid var(--brew-cream-dark);
-}
-
-.register-link {
-  margin: 0 12px 4px;
-  height: 48px;
-  --border-radius: 12px;
-  --border-width: 2px;
-  font-weight: 700;
-}
-
-.account-content {
-  --background: var(--ion-background-color);
-}
-
-.account-wrap {
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 18px 16px 32px;
-}
-
-.account-intro {
-  color: var(--brew-muted);
-  text-align: center;
-  margin: 4px 12px 16px;
-  line-height: 1.45;
-}
-
-.account-badge {
-  width: 64px;
-  height: 64px;
-  margin: 8px auto 4px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--brew-cream-dark);
-  color: var(--ion-color-secondary);
-  font-size: 30px;
-}
-
-.account-switch {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2px;
-  color: var(--brew-muted);
-  margin-top: 16px;
-}
-
-/* ---------- Clearly visible header and photo buttons ---------- */
-.logout-button {
-  --background: #fbf6ee;
-  --background-activated: #f1e6d4;
-  --color: var(--ion-color-secondary);
-  --border-radius: 20px;
-  --padding-start: 12px;
-  --padding-end: 14px;
-  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-  height: 36px;
-  margin-right: 8px;
-  font-weight: 800;
-  text-transform: none;
-  letter-spacing: 0.2px;
-}
-
-.photo-button {
-  --border-radius: 12px;
-  height: 44px;
-  font-weight: 700;
-  text-transform: none;
+/* Loading placeholders: dark shimmer so they show on the crema cards. */
+.item-card ion-skeleton-text {
+  --background: rgba(36, 21, 14, 0.12);
+  --background-rgb: 36, 21, 14;
 }

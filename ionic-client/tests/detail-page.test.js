@@ -21,6 +21,12 @@ describe('<page-item-detail>', () => {
     setSelectedItem(item);
   });
 
+  it('tints the photo by category', () => {
+    const page = document.createElement('page-item-detail');
+    document.body.append(page);
+    expect(page.querySelector('.detail-img').classList.contains('tone-tea')).toBe(true);
+  });
+
   it('asks before deleting when Delete is tapped', async () => {
     const page = document.createElement('page-item-detail');
     document.body.append(page);

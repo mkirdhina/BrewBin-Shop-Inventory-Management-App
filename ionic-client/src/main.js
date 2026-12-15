@@ -4,6 +4,9 @@ import '@ionic/core/css/structure.css';
 import '@ionic/core/css/typography.css';
 import '@ionic/core/css/padding.css';
 import '@ionic/core/css/flex-utils.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
 import './theme/variables.css';
 import './theme/app.css';
 

@@ -1,5 +1,5 @@
 import { getItems, searchItems, filterItems, logout } from '../api.js';
-import { chooseQuery, summarize } from '../lib/query.js';
+import { chooseQuery, summarize, stockCounts } from '../lib/query.js';
 import { formatRange } from '../lib/format.js';
 import { goTo, setSelectedItem, getListView, setListView } from '../state.js';
 import { showError } from '../ui/feedback.js';
@@ -32,7 +32,7 @@ class PageInventory extends HTMLElement {
         <ion-toolbar>
           <ion-title><span class="brand-title"><img src="images/logo.svg" alt="" /> BrewBin</span></ion-title>
           <ion-buttons slot="end">
-            <ion-button class="logout-button" fill="solid" shape="round" aria-label="Log out">
+            <ion-button class="logout-button" fill="solid" shape="round" color="primary" aria-label="Log out">
               <ion-icon slot="start" name="log-out-outline"></ion-icon> Logout
             </ion-button>
           </ion-buttons>
@@ -50,7 +50,12 @@ class PageInventory extends HTMLElement {
       </ion-header>
       <ion-content>
         <ion-refresher slot="fixed"><ion-refresher-content></ion-refresher-content></ion-refresher>
-        <p class="list-summary" aria-live="polite"></p>
+        <section class="stock-hero" aria-label="Stock summary">
+          <div class="hero-tile hero-restock"><span class="hero-num" data-count="restock">–</span><span class="hero-label">need restocking</span></div>
+          <div class="hero-tile hero-out"><span class="hero-num" data-count="out">–</span><span class="hero-label">out of stock</span></div>
+          <div class="hero-tile"><span class="hero-num" data-count="total">–</span><span class="hero-label">items</span></div>
+        </section>
+        <p class="list-summary sr-only" aria-live="polite"></p>
         <div class="item-list"></div>
         <div class="empty-state" hidden>
           <ion-icon name="cube-outline"></ion-icon>
@@ -117,6 +122,7 @@ class PageInventory extends HTMLElement {
   renderLoading() {
     this.emptyEl.hidden = true;
     this.summaryEl.textContent = 'Loading stock…';
+    this.listEl.classList.remove('reveal');
     this.listEl.innerHTML = SKELETON.repeat(4);
   }
 
@@ -124,13 +130,25 @@ class PageInventory extends HTMLElement {
     this.listEl.innerHTML = '';
     const hasItems = this.items.length > 0;
     this.summaryEl.textContent = hasItems ? summarize(this.items) : '';
+    this.renderCounts();
+    this.listEl.classList.add('reveal');
     this.emptyEl.hidden = hasItems;
     if (!hasItems) this.renderEmpty();
-    for (const item of this.items) {
+    this.items.forEach((item, index) => {
       const card = document.createElement('item-card');
+      card.style.setProperty('--i', Math.min(index, 10)); // stagger the first cards only
       card.item = item;
       this.listEl.append(card);
+    });
+  }
+
+  renderCounts() {
+    const counts = stockCounts(this.items);
+    for (const [key, value] of Object.entries(counts)) {
+      this.querySelector(`[data-count="${key}"]`).textContent = String(value);
     }
+    this.querySelector('.hero-out').classList.toggle('has-out', counts.out > 0);
+    this.querySelector('[data-count="total"] + .hero-label').textContent = counts.total === 1 ? 'item' : 'items';
   }
 
   renderEmpty() {

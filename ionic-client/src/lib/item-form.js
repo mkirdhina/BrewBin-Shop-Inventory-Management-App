@@ -30,3 +30,10 @@ export function buildItemForm(values, { itemId, image } = {}) {
   if (image) fd.append('image', image, `item-${Date.now()}.jpg`);
   return fd;
 }
+
+const TONES = { Tea: 'tea', Coffee: 'coffee', 'Syrups & Mixes': 'syrup', 'Cups & Packaging': 'pack' };
+
+/** Colour name used to tint each category's photo tile. */
+export function categoryTone(category) {
+  return TONES[category] ?? 'other';
+}

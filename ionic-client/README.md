@@ -4,6 +4,8 @@ Mobile inventory app for **BrewBin**, a tea and coffee supplier.
 Built with Ionic web components, HTML, CSS and plain JavaScript (Vite + `@ionic/core`).
 Frontend by Member 1. STTGK3013 Assignment 3.
 
+Look: "dark roast" — espresso-dark screens, crema cards, gold buttons, Space Grotesk font (bundled, works offline in the APK).
+
 ## Run it
 
 Needs Node.js 20 or newer.
@@ -35,7 +37,7 @@ __brewbinMock.expireSession()   // next inventory request gets 401 -> back to Lo
 | Login | `#/login` | empty/wrong input messages, spinner, links to Forgot password and Create an account |
 | Register | `#/register` | full name, username, email, password + confirm; field checks; "username taken" message |
 | Forgot password | `#/forgot-password` | username + registered email + new password; "don't match" message |
-| Inventory | `#/inventory` | list with photo, name, price, stock badge; wildcard search; date-range filter; pull to refresh; loading skeletons; empty state; Logout button |
+| Inventory | `#/inventory` | stock panel (need restocking / out of stock / items); list with photo tinted by category, name, price, stock badge; wildcard search; date-range filter; pull to refresh; loading skeletons; empty state; Logout button |
 | Item details | `#/item` | all fields, Edit, Delete with confirmation |
 | Add / Edit item | `#/item/new`, `#/item/edit` | labelled form, validation, photo pick/replace (resized to ≤ 1024 px JPEG before upload) |
 
@@ -56,7 +58,7 @@ src/
   pages/             login, register, forgot-password, inventory, item-detail, item-form
   ui/feedback.js     toasts, delete confirmation
   ui/account-form.js shared input/error helpers for the account forms
-  theme/             BrewBin colours and styles
+  theme/             dark roast colours (variables.css) and styles (app.css)
 public/images/       logo and sample item images
 tests/               Vitest unit tests
 ```

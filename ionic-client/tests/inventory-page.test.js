@@ -49,6 +49,22 @@ describe('<page-inventory>', () => {
     await vi.waitFor(() => expect(page.querySelectorAll('item-card').length).toBe(1));
   });
 
+  it('shows restock, out-of-stock and item counts above the list', async () => {
+    api.getItems.mockResolvedValueOnce([item, { ...item, item_id: 2, quantity: 4 }, { ...item, item_id: 3, quantity: 0 }]);
+    const page = mountPage();
+    await page.load();
+    const count = (k) => page.querySelector(`[data-count="${k}"]`).textContent;
+    expect([count('restock'), count('out'), count('total')]).toEqual(['2', '1', '3']);
+    expect(page.querySelector('.hero-out').classList.contains('has-out')).toBe(true);
+  });
+
+  it('tints each card photo by category', async () => {
+    api.getItems.mockResolvedValueOnce([item]);
+    const page = mountPage();
+    await page.load();
+    expect(page.querySelector('.item-card-img').classList.contains('tone-syrup')).toBe(true);
+  });
+
   it('keeps the search after coming back from another page', async () => {
     api.searchItems.mockResolvedValue([item]);
     setListView({ search: 'syrup', range: null });

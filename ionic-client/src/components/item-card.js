@@ -1,5 +1,6 @@
 import './stock-badge.js';
 import { escapeHtml, formatPrice } from '../lib/format.js';
+import { categoryTone } from '../lib/item-form.js';
 import { PLACEHOLDER_IMAGE } from '../mock-data.js';
 
 /** <item-card> with .item set; fires 'item-select' (detail: item) when tapped. */
@@ -19,7 +20,7 @@ class ItemCard extends HTMLElement {
     this.innerHTML = `
       <ion-card button class="item-card">
         <div class="item-card-row">
-          <img class="item-card-img" src="${escapeHtml(i.image_url)}" alt="${escapeHtml(i.item_name)}" loading="lazy" />
+          <img class="item-card-img tone-${categoryTone(i.category)}" src="${escapeHtml(i.image_url)}" alt="${escapeHtml(i.item_name)}" loading="lazy" />
           <div class="item-card-body">
             <h2 class="item-card-name">${escapeHtml(i.item_name)}</h2>
             <p class="item-card-meta">${escapeHtml(i.category)} · ${formatPrice(i.unit_price)}</p>
