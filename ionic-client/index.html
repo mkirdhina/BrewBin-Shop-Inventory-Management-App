@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#4F7D45" />
+    <title>BrewBin — Tea &amp; Coffee Supply</title>
+    <link rel="icon" href="./images/logo.svg" />
+  </head>
+  <body>
+    <ion-app>
+      <ion-router use-hash="true">
+        <ion-route-redirect from="/" to="/login"></ion-route-redirect>
+        <ion-route url="/login" component="page-login"></ion-route>
+        <ion-route url="/inventory" component="page-inventory"></ion-route>
+        <ion-route url="/item" component="page-item-detail"></ion-route>
+        <ion-route url="/item/new" component="page-item-form"></ion-route>
+        <ion-route url="/item/edit" component="page-item-form" component-props='{"mode":"edit"}'></ion-route>
+      </ion-router>
+      <ion-router-outlet></ion-router-outlet>
+    </ion-app>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
