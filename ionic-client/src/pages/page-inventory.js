@@ -1,7 +1,7 @@
 import { getItems, searchItems, filterItems, logout } from '../api.js';
 import { chooseQuery, summarize } from '../lib/query.js';
 import { formatRange } from '../lib/format.js';
-import { goTo, setSelectedItem } from '../state.js';
+import { goTo, setSelectedItem, getListView, setListView } from '../state.js';
 import { showError } from '../ui/feedback.js';
 import { openDateFilter } from '../components/date-filter-sheet.js';
 import '../components/item-card.js';
@@ -21,9 +21,11 @@ const SKELETON = `
 class PageInventory extends HTMLElement {
   connectedCallback() {
     this.classList.add('ion-page');
-    this.search = '';
+    const view = getListView(); // restore search / filter after Back
+    this.search = view.search;
     this.range = null; // {start, end} when the date filter is on
     this.items = [];
+    this.loadError = null;
     this.requestId = 0;
     this.innerHTML = `
       <ion-header>
@@ -52,7 +54,7 @@ class PageInventory extends HTMLElement {
         <div class="item-list"></div>
         <div class="empty-state" hidden>
           <ion-icon name="cube-outline"></ion-icon>
-          <h2>No items found</h2>
+          <h2 class="empty-title">No items found</h2>
           <p class="empty-hint"></p>
           <ion-button class="empty-clear" fill="outline" hidden></ion-button>
         </div>
@@ -66,9 +68,12 @@ class PageInventory extends HTMLElement {
     this.summaryEl = this.querySelector('.list-summary');
     this.emptyEl = this.querySelector('.empty-state');
     this.searchbar = this.querySelector('ion-searchbar');
+    this.searchbar.value = this.search;
+    this.setRange(view.range);
 
     this.searchbar.addEventListener('ionInput', (e) => {
       this.search = e.detail.value ?? '';
+      setListView({ search: this.search });
       if (this.range) this.setRange(null); // search and date filter are exclusive
       this.load();
     });
@@ -79,7 +84,7 @@ class PageInventory extends HTMLElement {
     });
     this.querySelector('ion-fab-button').addEventListener('click', () => goTo('/item/new'));
     this.querySelector('.logout-button').addEventListener('click', () => this.logout());
-    this.querySelector('.empty-clear').addEventListener('click', () => this.clearAll());
+    this.querySelector('.empty-clear').addEventListener('click', () => (this.loadError ? this.load() : this.clearAll()));
     this.listEl.addEventListener('item-select', (e) => {
       setSelectedItem(e.detail);
       goTo('/item');
@@ -100,9 +105,11 @@ class PageInventory extends HTMLElement {
       else items = await getItems();
       if (id !== this.requestId) return;
       this.items = items;
+      this.loadError = null;
     } catch (err) {
       if (id !== this.requestId) return;
       showError(err); // keep showing the last good list
+      this.loadError = err;
     }
     this.renderList();
   }
@@ -129,8 +136,15 @@ class PageInventory extends HTMLElement {
   renderEmpty() {
     const hint = this.emptyEl.querySelector('.empty-hint');
     const clear = this.emptyEl.querySelector('.empty-clear');
+    const title = this.emptyEl.querySelector('.empty-title');
+    title.textContent = 'No items found';
     const term = chooseQuery({ search: this.search }).term;
-    if (this.range) {
+    if (this.loadError) {
+      title.textContent = "Couldn't load stock";
+      hint.textContent = this.loadError.message || 'Please try again.';
+      clear.textContent = 'Retry';
+      clear.hidden = false;
+    } else if (this.range) {
       hint.textContent = `No items were received during ${formatRange(this.range.start, this.range.end)}.`;
       clear.textContent = 'Clear filter';
       clear.hidden = false;
@@ -147,6 +161,7 @@ class PageInventory extends HTMLElement {
   clearAll() {
     this.search = '';
     this.searchbar.value = '';
+    setListView({ search: '' });
     this.setRange(null);
     this.load();
   }
@@ -161,6 +176,7 @@ class PageInventory extends HTMLElement {
   applyDateFilter(start, end) {
     this.search = '';
     this.searchbar.value = ''; // exclusive with search
+    setListView({ search: '' });
     this.setRange({ start, end });
     this.load();
   }
@@ -172,6 +188,7 @@ class PageInventory extends HTMLElement {
 
   setRange(range) {
     this.range = range;
+    setListView({ range });
     const box = this.querySelector('.active-filter');
     box.hidden = !range;
     box.innerHTML = range
@@ -185,6 +202,7 @@ class PageInventory extends HTMLElement {
   }
 
   async logout() {
+    setListView({ search: '', range: null }); // next user starts with the full list
     try {
       await logout();
     } catch (err) {

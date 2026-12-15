@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateLogin, validateItem, validateDateRange, normalizeSearch } from '../src/lib/validate.js';
+import { validateLogin, validateItem, validateDateRange, normalizeSearch, isImageFile } from '../src/lib/validate.js';
 
 describe('validateLogin', () => {
   it('requires a username', () => {
@@ -59,6 +59,22 @@ describe('validateItem', () => {
   it('rejects a non-image file', () => {
     expect(validateItem({ ...good, image: { type: 'application/pdf' } }, { requireImage: true }).errors.image)
       .toBe('Please choose an image file');
+  });
+});
+
+describe('isImageFile', () => {
+  it('accepts an image MIME type', () => expect(isImageFile({ type: 'image/jpeg', name: 'a' })).toBe(true));
+  it('accepts a photo whose picker reports no type, by extension', () => {
+    expect(isImageFile({ type: '', name: 'IMG_2041.JPG' })).toBe(true);
+  });
+  it('rejects a PDF', () => expect(isImageFile({ type: 'application/pdf', name: 'a.pdf' })).toBe(false));
+  it('rejects an untyped non-image', () => expect(isImageFile({ type: '', name: 'notes.txt' })).toBe(false));
+});
+
+describe('validateItem with an untyped photo', () => {
+  it('accepts a photo with an empty type but an image extension', () => {
+    const good = { item_name: 'Matcha', category: 'Tea', quantity: '5', unit: 'kg', unit_price: '120', date_received: '2026-12-10' };
+    expect(validateItem({ ...good, image: { type: '', name: 'photo.jpeg' } }, { requireImage: true }).valid).toBe(true);
   });
 });
 

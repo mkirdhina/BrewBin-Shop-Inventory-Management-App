@@ -29,7 +29,7 @@ export function validateItem(values, { requireImage }) {
   }
 
   if (values.image) {
-    if (!String(values.image.type || '').startsWith('image/')) errors.image = 'Please choose an image file';
+    if (!isImageFile(values.image)) errors.image = 'Please choose an image file';
   } else if (requireImage) {
     errors.image = 'Add a photo of the item';
   }
@@ -41,6 +41,15 @@ export function validateDateRange(start, end) {
   // ISO dates (YYYY-MM-DD) compare correctly as strings.
   if (end < start) return { valid: false, message: 'End date must be on or after start date' };
   return { valid: true };
+}
+
+const IMAGE_EXTENSION = /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i;
+
+/** Image by MIME type, or by extension when the picker reports no type (some Android pickers). */
+export function isImageFile(file) {
+  const type = String(file?.type ?? '');
+  if (type) return type.startsWith('image/');
+  return IMAGE_EXTENSION.test(String(file?.name ?? ''));
 }
 
 export function normalizeSearch(term) {

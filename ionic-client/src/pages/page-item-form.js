@@ -1,5 +1,5 @@
 import { addItem, updateItem } from '../api.js';
-import { validateItem } from '../lib/validate.js';
+import { validateItem, isImageFile } from '../lib/validate.js';
 import { resizeImage } from '../lib/image.js';
 import { buildItemForm, selectMarkup, CATEGORIES, UNITS } from '../lib/item-form.js';
 import { escapeHtml } from '../lib/format.js';
@@ -113,7 +113,7 @@ class PageItemForm extends HTMLElement {
     const file = this.fileInput.files?.[0];
     this.fileInput.value = ''; // allow picking the same file again
     if (!file) return;
-    if (!String(file.type).startsWith('image/')) {
+    if (!isImageFile(file)) {
       this.showErrors({ image: 'Please choose an image file' });
       return;
     }

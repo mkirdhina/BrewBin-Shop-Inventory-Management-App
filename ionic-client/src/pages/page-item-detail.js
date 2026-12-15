@@ -60,9 +60,12 @@ class PageItemDetail extends HTMLElement {
   // Not named remove(): that is HTMLElement's own method, which the router calls.
   async confirmAndDelete() {
     if (this.deleteButton.disabled) return;
+    this.deleteButton.disabled = true; // before the dialog, so a double tap opens only one
     const confirmed = await confirmDelete(this.item.item_name);
-    if (!confirmed) return;
-    this.deleteButton.disabled = true;
+    if (!confirmed) {
+      this.deleteButton.disabled = false;
+      return;
+    }
     try {
       await deleteItem(this.item.item_id);
       showToast('Item deleted');

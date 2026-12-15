@@ -8,8 +8,15 @@ export function fitWithin(width, height, max = MAX_IMAGE_SIDE) {
   return { width: Math.round(width * scale), height: Math.round(height * scale) };
 }
 
+export const UNREADABLE_PHOTO = 'Could not read this photo. Try a JPG or PNG.';
+
 export async function resizeImage(file) {
-  const bitmap = await createImageBitmap(file);
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error(UNREADABLE_PHOTO); // e.g. HEIC photos the WebView cannot decode
+  }
   const { width, height } = fitWithin(bitmap.width, bitmap.height);
   const canvas = document.createElement('canvas');
   canvas.width = width;

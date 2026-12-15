@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { fitWithin } from '../src/lib/image.js';
+import { fitWithin, resizeImage } from '../src/lib/image.js';
+
+describe('resizeImage', () => {
+  it('turns an undecodable photo (e.g. HEIC) into a friendly message', async () => {
+    await expect(resizeImage(new File(['not really an image'], 'IMG_1.HEIC', { type: 'image/heic' })))
+      .rejects.toThrow('Could not read this photo. Try a JPG or PNG.');
+  });
+});
 
 describe('fitWithin', () => {
   it('shrinks landscape to 1024 wide', () => expect(fitWithin(4000, 3000)).toEqual({ width: 1024, height: 768 }));

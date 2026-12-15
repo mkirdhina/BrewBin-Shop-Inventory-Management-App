@@ -10,6 +10,17 @@ export function getSelectedItem() {
   return selectedItem;
 }
 
+// The inventory page is rebuilt on every visit, so its search / date filter live here.
+let listView = { search: '', range: null };
+
+export function setListView(view) {
+  listView = { ...listView, ...view };
+}
+
+export function getListView() {
+  return listView;
+}
+
 /** Navigate to a route such as '/inventory'. direction: 'forward' | 'back' | 'root'. */
 export function goTo(path, direction = 'forward') {
   return document.querySelector('ion-router')?.push(path, direction);

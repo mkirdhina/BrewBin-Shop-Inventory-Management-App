@@ -29,6 +29,27 @@ describe('<page-item-detail>', () => {
     expect(confirmDelete).toHaveBeenCalledWith('Jasmine Green Tea');
   });
 
+  it('opens only one confirmation when Delete is double-tapped', async () => {
+    const page = document.createElement('page-item-detail');
+    document.body.append(page);
+    const button = page.querySelector('.delete-button');
+    button.click();
+    button.click();
+    await Promise.resolve();
+    expect(confirmDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets the user try again after cancelling', async () => {
+    const page = document.createElement('page-item-detail');
+    document.body.append(page);
+    const button = page.querySelector('.delete-button');
+    button.click();
+    await vi.waitFor(() => expect(button.disabled).toBe(false));
+    button.click();
+    await Promise.resolve();
+    expect(confirmDelete).toHaveBeenCalledTimes(2);
+  });
+
   it('does not ask to delete when the router removes the page from the screen', () => {
     const page = document.createElement('page-item-detail');
     document.body.append(page);
