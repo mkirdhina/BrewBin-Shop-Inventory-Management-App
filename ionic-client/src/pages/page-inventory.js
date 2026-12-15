@@ -1,7 +1,9 @@
-import { getItems, searchItems, logout } from '../api.js';
+import { getItems, searchItems, filterItems, logout } from '../api.js';
 import { chooseQuery, summarize } from '../lib/query.js';
+import { formatRange } from '../lib/format.js';
 import { goTo, setSelectedItem } from '../state.js';
 import { showError } from '../ui/feedback.js';
+import { openDateFilter } from '../components/date-filter-sheet.js';
 import '../components/item-card.js';
 
 const SKELETON = `
@@ -20,6 +22,7 @@ class PageInventory extends HTMLElement {
   connectedCallback() {
     this.classList.add('ion-page');
     this.search = '';
+    this.range = null; // {start, end} when the date filter is on
     this.items = [];
     this.requestId = 0;
     this.innerHTML = `
@@ -66,8 +69,10 @@ class PageInventory extends HTMLElement {
 
     this.searchbar.addEventListener('ionInput', (e) => {
       this.search = e.detail.value ?? '';
+      if (this.range) this.setRange(null); // search and date filter are exclusive
       this.load();
     });
+    this.querySelector('.filter-button').addEventListener('click', () => this.openFilter());
     this.querySelector('ion-refresher').addEventListener('ionRefresh', async (e) => {
       await this.load({ showSkeleton: false });
       e.target.complete();
@@ -88,8 +93,11 @@ class PageInventory extends HTMLElement {
     const id = ++this.requestId; // newer requests win (fast typing)
     if (showSkeleton) this.renderLoading();
     try {
-      const query = chooseQuery({ search: this.search });
-      const items = query.kind === 'search' ? await searchItems(query.term) : await getItems();
+      const query = chooseQuery({ search: this.search, range: this.range });
+      let items;
+      if (query.kind === 'filter') items = await filterItems(query.start, query.end);
+      else if (query.kind === 'search') items = await searchItems(query.term);
+      else items = await getItems();
       if (id !== this.requestId) return;
       this.items = items;
     } catch (err) {
@@ -122,7 +130,11 @@ class PageInventory extends HTMLElement {
     const hint = this.emptyEl.querySelector('.empty-hint');
     const clear = this.emptyEl.querySelector('.empty-clear');
     const term = chooseQuery({ search: this.search }).term;
-    if (term) {
+    if (this.range) {
+      hint.textContent = `No items were received during ${formatRange(this.range.start, this.range.end)}.`;
+      clear.textContent = 'Clear filter';
+      clear.hidden = false;
+    } else if (term) {
       hint.textContent = `No item names contain “${term}”.`;
       clear.textContent = 'Clear search';
       clear.hidden = false;
@@ -135,7 +147,41 @@ class PageInventory extends HTMLElement {
   clearAll() {
     this.search = '';
     this.searchbar.value = '';
+    this.setRange(null);
     this.load();
+  }
+
+  async openFilter() {
+    const result = await openDateFilter(this.range);
+    if (!result) return;
+    if (result.clear) this.clearDateFilter();
+    else this.applyDateFilter(result.start, result.end);
+  }
+
+  applyDateFilter(start, end) {
+    this.search = '';
+    this.searchbar.value = ''; // exclusive with search
+    this.setRange({ start, end });
+    this.load();
+  }
+
+  clearDateFilter() {
+    this.setRange(null);
+    this.load();
+  }
+
+  setRange(range) {
+    this.range = range;
+    const box = this.querySelector('.active-filter');
+    box.hidden = !range;
+    box.innerHTML = range
+      ? `<ion-chip class="filter-chip" aria-label="Remove date filter">
+           <ion-icon name="calendar-outline"></ion-icon>
+           <ion-label>Received ${formatRange(range.start, range.end)}</ion-label>
+           <ion-icon name="close-circle"></ion-icon>
+         </ion-chip>`
+      : '';
+    box.querySelector('ion-chip')?.addEventListener('click', () => this.clearDateFilter());
   }
 
   async logout() {

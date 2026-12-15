@@ -2,7 +2,8 @@ import { normalizeSearch } from './validate.js';
 import { stockLevel } from './stock.js';
 
 /** Decide which list request to make. Search and date filter never combine. */
-export function chooseQuery({ search }) {
+export function chooseQuery({ search, range = null }) {
+  if (range) return { kind: 'filter', start: range.start, end: range.end };
   const term = normalizeSearch(search);
   if (term) return { kind: 'search', term };
   return { kind: 'all' };
