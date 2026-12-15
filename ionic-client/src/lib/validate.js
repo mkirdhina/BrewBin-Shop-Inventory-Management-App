@@ -1,0 +1,48 @@
+// Client-side checks run before any request is sent.
+
+const isBlank = (v) => v === undefined || v === null || String(v).trim() === '';
+
+function result(errors) {
+  return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function validateLogin({ username, password }) {
+  const errors = {};
+  if (isBlank(username)) errors.username = 'Enter your username';
+  if (isBlank(password)) errors.password = 'Enter your password';
+  return result(errors);
+}
+
+export function validateItem(values, { requireImage }) {
+  const errors = {};
+  if (isBlank(values.item_name)) errors.item_name = 'Enter the item name';
+  if (isBlank(values.category)) errors.category = 'Choose a category';
+  if (isBlank(values.unit)) errors.unit = 'Choose a unit';
+  if (isBlank(values.date_received)) errors.date_received = 'Choose the date received';
+
+  const qty = String(values.quantity ?? '').trim();
+  if (!/^\d+$/.test(qty)) errors.quantity = 'Quantity must be a whole number, 0 or more';
+
+  const price = String(values.unit_price ?? '').trim();
+  if (price === '' || !/^\d+(\.\d{1,2})?$/.test(price)) {
+    errors.unit_price = 'Price must be a number, 0 or more (e.g. 12.50)';
+  }
+
+  if (values.image) {
+    if (!String(values.image.type || '').startsWith('image/')) errors.image = 'Please choose an image file';
+  } else if (requireImage) {
+    errors.image = 'Add a photo of the item';
+  }
+  return result(errors);
+}
+
+export function validateDateRange(start, end) {
+  if (isBlank(start) || isBlank(end)) return { valid: false, message: 'Choose both dates' };
+  // ISO dates (YYYY-MM-DD) compare correctly as strings.
+  if (end < start) return { valid: false, message: 'End date must be on or after start date' };
+  return { valid: true };
+}
+
+export function normalizeSearch(term) {
+  return String(term ?? '').trim();
+}
