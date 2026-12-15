@@ -4,7 +4,7 @@ import { addIcons } from 'ionicons';
 import {
   add, addCircleOutline, alertCircleOutline, calendarOutline, cameraOutline,
   closeCircle, createOutline, cubeOutline, leaf, logOutOutline, pricetagOutline,
-  searchOutline, trashOutline, cafeOutline, layersOutline,
+  searchOutline, trashOutline, cafeOutline, layersOutline, keyOutline, personAddOutline,
 } from 'ionicons/icons';
 
 import { defineCustomElement as app } from '@ionic/core/components/ion-app.js';
@@ -55,6 +55,7 @@ export function setupIonic() {
     'create-outline': createOutline, 'cube-outline': cubeOutline, leaf, 'log-out-outline': logOutOutline,
     'pricetag-outline': pricetagOutline, 'search-outline': searchOutline, 'trash-outline': trashOutline,
     'cafe-outline': cafeOutline, 'layers-outline': layersOutline,
+    'key-outline': keyOutline, 'person-add-outline': personAddOutline,
   });
   [
     app, route, routeRedirect, routerOutlet, header, toolbar, title, buttons, button,

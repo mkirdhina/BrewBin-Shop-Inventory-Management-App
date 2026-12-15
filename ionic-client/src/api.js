@@ -45,12 +45,14 @@ function apiError(status, message) {
 // ---------------------------------------------------------------------------
 // Mock backend state (in memory, resets on page reload)
 // ---------------------------------------------------------------------------
-const MOCK_USER = { username: 'demo', password: 'brewbin2026' }; // mock only; real ones live in PHP
+// Mock only; real accounts live in MySQL (PHP: password_hash / password_verify).
+const DEMO_USER = { full_name: 'Demo Staff', username: 'demo', email: 'demo@brewbin.test', password: 'brewbin2026' };
 
-const state = { items: [], loggedIn: false, nextId: 1, delay: 400, failNextStatus: null };
+const state = { items: [], users: [], loggedIn: false, nextId: 1, delay: 400, failNextStatus: null };
 
 function reset({ delay = 400 } = {}) {
   state.items = structuredClone(SAMPLE_ITEMS);
+  state.users = [{ ...DEMO_USER }];
   state.nextId = Math.max(...state.items.map((i) => i.item_id)) + 1;
   state.loggedIn = false;
   state.delay = delay;
@@ -80,6 +82,9 @@ async function mockCall(handler, { requiresLogin = true } = {}) {
   if (requiresLogin && !state.loggedIn) throw apiError(401);
   return handler();
 }
+
+const sameText = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+const findUser = (username) => state.users.find((u) => sameText(u.username, username));
 
 function findIndex(id) {
   const index = state.items.findIndex((i) => i.item_id === Number(id));
@@ -114,12 +119,33 @@ function imageFrom(formData) {
 export async function login(username, password) {
   // TODO Member 3: real fetch POST API_BASE_URL + 'login.php' (form fields: username, password)
   return mockCall(() => {
-    if (username !== MOCK_USER.username || password !== MOCK_USER.password) {
+    const user = findUser(username);
+    if (!user || user.password !== password) {
       // 401 here means "wrong details", not "session ended", so no redirect handler.
       throw new ApiError('Wrong username or password', 401);
     }
     state.loggedIn = true;
-    return { username };
+    return { username: user.username };
+  }, { requiresLogin: false });
+}
+
+export async function register({ full_name, username, email, password }) {
+  // TODO Member 3: real fetch POST API_BASE_URL + 'register.php'
+  // (form fields: full_name, username, email, password; 409 if the username is taken)
+  return mockCall(() => {
+    if (findUser(username)) throw new ApiError('That username is already taken', 409);
+    state.users.push({ full_name: full_name.trim(), username: username.trim(), email: email.trim(), password });
+    return { username: username.trim() };
+  }, { requiresLogin: false });
+}
+
+export async function resetPassword({ username, email, password }) {
+  // TODO Member 3: real fetch POST API_BASE_URL + 'reset_password.php'
+  // (form fields: username, email, new_password; 404 if they don't match one account)
+  return mockCall(() => {
+    const user = findUser(username);
+    if (!user || !sameText(user.email, email)) throw new ApiError("Username and email don't match any account", 404);
+    user.password = password;
   }, { requiresLogin: false });
 }
 

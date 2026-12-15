@@ -30,8 +30,15 @@ class PageLogin extends HTMLElement {
               </ion-item>
               <ion-text class="field-error" data-error="password"></ion-text>
             </ion-list>
+            <div class="forgot-row">
+              <ion-button fill="clear" size="small" class="text-link forgot-link">Forgot password?</ion-button>
+            </div>
             <p class="form-message" role="alert" hidden></p>
             <ion-button type="submit" expand="block" size="large" class="login-button">Log in</ion-button>
+            <div class="or-divider"><span>New to BrewBin?</span></div>
+            <ion-button expand="block" fill="outline" class="register-link">
+              <ion-icon slot="start" name="person-add-outline"></ion-icon> Create an account
+            </ion-button>
           </form>
         </div>
       </ion-content>`;
@@ -40,6 +47,8 @@ class PageLogin extends HTMLElement {
     this.button = this.querySelector('.login-button');
     this.message = this.querySelector('.form-message');
     this.form.addEventListener('submit', (e) => { e.preventDefault(); this.submit(); });
+    this.querySelector('.forgot-link').addEventListener('click', () => goTo('/forgot-password'));
+    this.querySelector('.register-link').addEventListener('click', () => goTo('/register'));
     // Enter key in either field submits.
     this.querySelectorAll('ion-input').forEach((input) =>
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.submit(); }));

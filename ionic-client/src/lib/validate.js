@@ -13,6 +13,36 @@ export function validateLogin({ username, password }) {
   return result(errors);
 }
 
+const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD = 8;
+
+function checkNewPassword(errors, { password, confirm }) {
+  if (String(password ?? '').length < MIN_PASSWORD) errors.password = `Password must be at least ${MIN_PASSWORD} characters`;
+  if (String(confirm ?? '') !== String(password ?? '')) errors.confirm = 'Passwords do not match';
+}
+
+function checkEmail(errors, email) {
+  if (!EMAIL.test(String(email ?? '').trim())) errors.email = 'Enter a valid email address';
+}
+
+export function validateRegister(values) {
+  const errors = {};
+  if (isBlank(values.full_name)) errors.full_name = 'Enter your full name';
+  if (!USERNAME.test(String(values.username ?? '').trim())) errors.username = 'Username: 3–20 letters, numbers or _';
+  checkEmail(errors, values.email);
+  checkNewPassword(errors, values);
+  return result(errors);
+}
+
+export function validateResetPassword(values) {
+  const errors = {};
+  if (isBlank(values.username)) errors.username = 'Enter your username';
+  checkEmail(errors, values.email);
+  checkNewPassword(errors, values);
+  return result(errors);
+}
+
 export function validateItem(values, { requireImage }) {
   const errors = {};
   if (isBlank(values.item_name)) errors.item_name = 'Enter the item name';

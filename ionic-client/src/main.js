@@ -13,6 +13,8 @@ import { goTo } from './state.js';
 import { showToast } from './ui/feedback.js';
 import './components/item-card.js';
 import './pages/page-login.js';
+import './pages/page-register.js';
+import './pages/page-forgot-password.js';
 import './pages/page-inventory.js';
 import './pages/page-item-detail.js';
 import './pages/page-item-form.js';

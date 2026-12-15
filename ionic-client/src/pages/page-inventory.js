@@ -32,7 +32,7 @@ class PageInventory extends HTMLElement {
         <ion-toolbar>
           <ion-title><span class="brand-title"><img src="images/logo.svg" alt="" /> BrewBin</span></ion-title>
           <ion-buttons slot="end">
-            <ion-button class="logout-button" aria-label="Log out">
+            <ion-button class="logout-button" fill="solid" shape="round" aria-label="Log out">
               <ion-icon slot="start" name="log-out-outline"></ion-icon> Logout
             </ion-button>
           </ion-buttons>

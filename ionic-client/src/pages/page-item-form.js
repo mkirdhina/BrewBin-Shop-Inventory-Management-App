@@ -39,7 +39,7 @@ class PageItemForm extends HTMLElement {
         <form class="item-form" novalidate>
           <div class="photo-picker">
             <img class="photo-preview" src="${escapeHtml(photo || PLACEHOLDER_IMAGE)}" alt="Item photo preview" />
-            <ion-button class="photo-button" color="secondary" size="small">
+            <ion-button class="photo-button" color="secondary" fill="solid">
               <ion-icon slot="start" name="camera-outline"></ion-icon>
               <span class="photo-label">${photo ? 'Replace photo' : 'Choose photo'}</span>
             </ion-button>

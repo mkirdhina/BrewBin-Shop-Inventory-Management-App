@@ -8,6 +8,12 @@ ion-title {
   letter-spacing: 0.3px;
 }
 
+/* Outlined inputs float their label on the top border; leave room so it is not clipped. */
+ion-item ion-input[fill='outline'],
+ion-item ion-select[fill='outline'] {
+  margin-top: 8px;
+}
+
 .field-error {
   display: block;
   color: var(--ion-color-danger);
@@ -51,11 +57,10 @@ ion-title {
 }
 
 .login-logo {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  background: #fbf6ee;
+  width: 92px;
+  height: 92px;
+  border-radius: 24px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 .login-brand h1 {
@@ -99,10 +104,10 @@ ion-title {
 }
 
 .brand-title img {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #fbf6ee;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
 
 .search-toolbar {
@@ -354,4 +359,105 @@ ion-title {
   color: var(--ion-text-color);
   font-size: 1.15rem;
   margin: 12px 0 4px;
+}
+
+/* ---------- Account pages (login links, register, forgot password) ---------- */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px;
+}
+
+.text-link {
+  --color: var(--ion-color-primary);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 12px 10px;
+  color: var(--brew-muted);
+  font-size: 0.85rem;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--brew-cream-dark);
+}
+
+.register-link {
+  margin: 0 12px 4px;
+  height: 48px;
+  --border-radius: 12px;
+  --border-width: 2px;
+  font-weight: 700;
+}
+
+.account-content {
+  --background: var(--ion-background-color);
+}
+
+.account-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+.account-intro {
+  color: var(--brew-muted);
+  text-align: center;
+  margin: 4px 12px 16px;
+  line-height: 1.45;
+}
+
+.account-badge {
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 4px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brew-cream-dark);
+  color: var(--ion-color-secondary);
+  font-size: 30px;
+}
+
+.account-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: var(--brew-muted);
+  margin-top: 16px;
+}
+
+/* ---------- Clearly visible header and photo buttons ---------- */
+.logout-button {
+  --background: #fbf6ee;
+  --background-activated: #f1e6d4;
+  --color: var(--ion-color-secondary);
+  --border-radius: 20px;
+  --padding-start: 12px;
+  --padding-end: 14px;
+  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  height: 36px;
+  margin-right: 8px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0.2px;
+}
+
+.photo-button {
+  --border-radius: 12px;
+  height: 44px;
+  font-weight: 700;
+  text-transform: none;
 }

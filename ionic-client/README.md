@@ -18,6 +18,7 @@ npm run build      # production files in dist/ (for Capacitor / APK)
 The app starts in **mock mode**: it uses sample data in memory, so every screen works without the PHP backend.
 
 Mock login (mock only; the real demo login lives in PHP): **demo / brewbin2026**
+(demo's email for Forgot password: `demo@brewbin.test`). Accounts made in Register or a reset password last until the page reloads.
 
 Demo helpers in the browser console (mock mode only):
 
@@ -31,8 +32,10 @@ __brewbinMock.expireSession()   // next inventory request gets 401 -> back to Lo
 
 | Screen | Route | What it covers |
 |---|---|---|
-| Login | `#/login` | fixed demo credentials, empty/wrong input messages, spinner |
-| Inventory | `#/inventory` | list with photo, name, price, stock badge; wildcard search; date-range filter; pull to refresh; loading skeletons; empty state; Logout |
+| Login | `#/login` | empty/wrong input messages, spinner, links to Forgot password and Create an account |
+| Register | `#/register` | full name, username, email, password + confirm; field checks; "username taken" message |
+| Forgot password | `#/forgot-password` | username + registered email + new password; "don't match" message |
+| Inventory | `#/inventory` | list with photo, name, price, stock badge; wildcard search; date-range filter; pull to refresh; loading skeletons; empty state; Logout button |
 | Item details | `#/item` | all fields, Edit, Delete with confirmation |
 | Add / Edit item | `#/item/new`, `#/item/edit` | labelled form, validation, photo pick/replace (resized to ≤ 1024 px JPEG before upload) |
 
@@ -50,8 +53,9 @@ src/
   state.js           selected item, navigation
   lib/               tested logic: stock levels, validation, image resize, formatting, form body
   components/        item-card, stock-badge, date-filter-sheet
-  pages/             login, inventory, item-detail, item-form
+  pages/             login, register, forgot-password, inventory, item-detail, item-form
   ui/feedback.js     toasts, delete confirmation
+  ui/account-form.js shared input/error helpers for the account forms
   theme/             BrewBin colours and styles
 public/images/       logo and sample item images
 tests/               Vitest unit tests
@@ -72,6 +76,19 @@ Fields the app sends and expects:
 | `date_received` | DATE | `YYYY-MM-DD` |
 | `image_path` | VARCHAR(255) | e.g. `uploads/item-123.jpg` |
 
+Users table for Register / Login / Forgot password:
+
+| Field | MySQL type | Notes |
+|---|---|---|
+| `user_id` | INT AUTO_INCREMENT PK | |
+| `full_name` | VARCHAR(100) | |
+| `username` | VARCHAR(20) UNIQUE | 3–20 letters, numbers or `_`; compare case-insensitively |
+| `email` | VARCHAR(100) | |
+| `password_hash` | VARCHAR(255) | store `password_hash($password, PASSWORD_DEFAULT)`, check with `password_verify` |
+
+`register.php` returns **409** if the username is taken. `reset_password.php` returns **404** if the username and email don't belong to the same account. Neither needs a session.
+Note: resetting with username + email only is fine for this class demo, but a real shop would email a one-time reset link instead.
+
 Every response also needs `image_url`: a full URL the phone can load (for example `https://your-host/brewbin/uploads/item-123.jpg`).
 
 Response shape: `{ "success": true|false, "message": "...", "data": ... }`.
@@ -86,6 +103,8 @@ Photos arrive as JPEG, ≤ 1024 px, usually well under 1 MB, in the multipart fi
 | Function | Endpoint | Sends | Returns |
 |---|---|---|---|
 | `login(username, password)` | `POST login.php` | form fields | `{ username }` |
+| `register({full_name, username, email, password})` | `POST register.php` | form fields | `{ username }` (409 = taken) |
+| `resetPassword({username, email, password})` | `POST reset_password.php` | form fields, password as `new_password` | – (404 = no match) |
 | `logout()` | `POST logout.php` | – | – |
 | `getItems()` | `GET get_items.php` | – | `Item[]` |
 | `searchItems(term)` | `GET search_items.php?q=` | term | `Item[]` |
