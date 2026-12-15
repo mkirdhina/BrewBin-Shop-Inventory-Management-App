@@ -13,6 +13,7 @@ import { goTo } from './state.js';
 import { showToast } from './ui/feedback.js';
 import './components/item-card.js';
 import './pages/page-login.js';
+import './pages/page-inventory.js';
 
 setupIonic();
 
@@ -24,7 +25,6 @@ onUnauthorized(() => {
 
 // Placeholder pages; replaced task by task.
 for (const [tag, name] of [
-  ['page-inventory', 'Inventory'],
   ['page-item-detail', 'Item'],
   ['page-item-form', 'Item form'],
 ]) {

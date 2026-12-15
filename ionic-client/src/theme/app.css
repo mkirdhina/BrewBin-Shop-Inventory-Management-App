@@ -91,6 +91,75 @@ ion-title {
   font-weight: 700;
 }
 
+/* ---------- Inventory ---------- */
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fbf6ee;
+}
+
+.search-toolbar {
+  --padding-top: 0;
+  --padding-bottom: 8px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+}
+
+.search-row ion-searchbar {
+  --background: #fffdf9;
+  --color: var(--ion-text-color);
+  --icon-color: var(--brew-muted);
+  --border-radius: 12px;
+  padding-bottom: 0;
+}
+
+.filter-button {
+  --border-radius: 12px;
+  height: 42px;
+  margin: 0;
+}
+
+.active-filter {
+  padding: 4px 10px 0;
+}
+
+.active-filter ion-chip {
+  --background: #fbf6ee;
+  --color: var(--ion-color-secondary);
+  font-weight: 700;
+  margin: 0;
+}
+
+.list-summary {
+  margin: 14px 18px 2px;
+  color: var(--brew-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.skeleton-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  margin: 0;
+}
+
+.fab-spacer {
+  height: 88px;
+}
+
 /* ---------- Item card ---------- */
 .item-card {
   margin: 10px 14px;
