@@ -43,7 +43,7 @@ class PageItemDetail extends HTMLElement {
             <ion-button class="delete-button" fill="outline" color="danger">
               <ion-icon slot="start" name="trash-outline"></ion-icon> Delete
             </ion-button>
-            <ion-button class="edit-button" color="primary">
+            <ion-button class="edit-button" fill="solid" color="primary">
               <ion-icon slot="start" name="create-outline"></ion-icon> Edit
             </ion-button>
           </div>

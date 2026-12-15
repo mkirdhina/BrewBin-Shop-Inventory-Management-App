@@ -13,5 +13,5 @@ export function chooseQuery({ search, range = null }) {
 export function summarize(items) {
   const count = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
   const restock = items.filter((i) => stockLevel(i.quantity) !== 'ok').length;
-  return restock ? `${count} · ${restock} need restocking` : count;
+  return restock ? `${count} · ${restock} ${restock === 1 ? 'needs' : 'need'} restocking` : count;
 }

@@ -93,7 +93,7 @@ class PageItemForm extends HTMLElement {
       <ion-footer class="detail-footer">
         <ion-toolbar>
           <div class="detail-actions">
-            <ion-button class="save-button" expand="block">${this.isEdit ? 'Save changes' : 'Add item'}</ion-button>
+            <ion-button class="save-button" expand="block" fill="solid" color="primary">${this.isEdit ? 'Save changes' : 'Add item'}</ion-button>
           </div>
         </ion-toolbar>
       </ion-footer>`;
