@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3ead9"/>
+  <path d="M58 40h84l10 130a8 8 0 0 1-8 9H56a8 8 0 0 1-8-9z" fill="#6f4e37"/>
+  <path d="M58 40h84l-6 18H64z" fill="#4f3727"/>
+  <rect x="62" y="104" width="76" height="34" rx="6" fill="#4f3727"/><text x="100" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">ARABICA</text>
+  <ellipse cx="100" cy="82" rx="11" ry="15" fill="#f3ead9"/><path d="M100 68q-6 14 0 28" stroke="#f3ead9" stroke-width="2.5" fill="none"/></svg>

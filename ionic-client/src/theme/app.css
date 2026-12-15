@@ -252,6 +252,47 @@ ion-title {
   color: var(--ion-color-danger) !important;
 }
 
+/* ---------- Item form ---------- */
+.item-form {
+  padding: 12px 4px 24px;
+}
+
+.photo-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 0;
+}
+
+.photo-preview {
+  width: 180px;
+  height: 180px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: var(--brew-cream-dark);
+  box-shadow: 0 6px 18px rgba(111, 78, 55, 0.15);
+  cursor: pointer;
+}
+
+.photo-error {
+  text-align: center;
+}
+
+.form-list {
+  background: transparent;
+}
+
+.form-list ion-item {
+  --background: transparent;
+  margin-top: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 /* ---------- Item card ---------- */
 .item-card {
   margin: 10px 14px;

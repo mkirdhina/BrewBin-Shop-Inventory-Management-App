@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3ead9"/>
+  <ellipse cx="100" cy="62" rx="58" ry="20" fill="#e8dcc6"/>
+  <rect x="42" y="62" width="116" height="86" fill="#f9f4ea"/>
+  <ellipse cx="100" cy="148" rx="58" ry="20" fill="#f9f4ea" stroke="#c9b28f" stroke-width="2"/>
+  <ellipse cx="100" cy="62" rx="58" ry="20" fill="none" stroke="#c9b28f" stroke-width="2"/>
+  <ellipse cx="100" cy="62" rx="18" ry="6" fill="#c9b28f"/>
+  <circle cx="70" cy="104" r="11" fill="#4f7d45" opacity=".85"/><circle cx="100" cy="104" r="11" fill="#4f7d45" opacity=".85"/><circle cx="130" cy="104" r="11" fill="#4f7d45" opacity=".85"/>
+  <text x="100" y="186" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#6f4e37">SEALING FILM</text></svg>

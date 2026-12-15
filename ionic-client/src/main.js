@@ -15,6 +15,7 @@ import './components/item-card.js';
 import './pages/page-login.js';
 import './pages/page-inventory.js';
 import './pages/page-item-detail.js';
+import './pages/page-item-form.js';
 
 setupIonic();
 
@@ -23,17 +24,3 @@ onUnauthorized(() => {
   showToast('Session ended, please log in again', 'warning');
   goTo('/login', 'root');
 });
-
-// Placeholder pages; replaced task by task.
-for (const [tag, name] of [
-  ['page-item-form', 'Item form'],
-]) {
-  if (!customElements.get(tag)) {
-    customElements.define(tag, class extends HTMLElement {
-      connectedCallback() {
-        this.classList.add('ion-page');
-        this.innerHTML = `<ion-header><ion-toolbar><ion-title>${name}</ion-title></ion-toolbar></ion-header><ion-content class="ion-padding">${name} placeholder</ion-content>`;
-      }
-    });
-  }
-}

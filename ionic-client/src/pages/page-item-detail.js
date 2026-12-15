@@ -54,10 +54,11 @@ class PageItemDetail extends HTMLElement {
     img.addEventListener('error', () => { img.src = PLACEHOLDER_IMAGE; }, { once: true });
     this.querySelector('.edit-button').addEventListener('click', () => goTo('/item/edit'));
     this.deleteButton = this.querySelector('.delete-button');
-    this.deleteButton.addEventListener('click', () => this.remove());
+    this.deleteButton.addEventListener('click', () => this.confirmAndDelete());
   }
 
-  async remove() {
+  // Not named remove(): that is HTMLElement's own method, which the router calls.
+  async confirmAndDelete() {
     if (this.deleteButton.disabled) return;
     const confirmed = await confirmDelete(this.item.item_name);
     if (!confirmed) return;

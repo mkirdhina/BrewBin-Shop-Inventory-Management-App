@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3ead9"/>
+  <path d="M40 74l60-26 60 26v78l-60 26-60-26z" fill="#3b4a6b"/>
+  <path d="M40 74l60 26 60-26-60-26z" fill="#2c3852"/><path d="M100 100v78" stroke="#2c3852" stroke-width="3"/>
+  <rect x="46" y="112" width="52" height="26" rx="5" fill="#fff" opacity=".9"/><text x="72" y="130" text-anchor="middle" font-family="Arial" font-weight="700" font-size="8.5" fill="#3b4a6b">EARL GREY</text></svg>
