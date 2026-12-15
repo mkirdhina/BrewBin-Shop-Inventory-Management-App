@@ -14,6 +14,7 @@ import { showToast } from './ui/feedback.js';
 import './components/item-card.js';
 import './pages/page-login.js';
 import './pages/page-inventory.js';
+import './pages/page-item-detail.js';
 
 setupIonic();
 
@@ -25,7 +26,6 @@ onUnauthorized(() => {
 
 // Placeholder pages; replaced task by task.
 for (const [tag, name] of [
-  ['page-item-detail', 'Item'],
   ['page-item-form', 'Item form'],
 ]) {
   if (!customElements.get(tag)) {

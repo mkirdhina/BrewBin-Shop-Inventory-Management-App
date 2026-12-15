@@ -197,6 +197,61 @@ ion-title {
   flex: 1;
 }
 
+/* ---------- Item detail ---------- */
+.detail-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--brew-cream-dark);
+}
+
+.detail-body {
+  padding: 16px 16px 24px;
+}
+
+.detail-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.detail-list {
+  margin-top: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.detail-list ion-icon {
+  color: var(--ion-color-primary);
+}
+
+.detail-list ion-note {
+  color: var(--ion-text-color);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.detail-footer ion-toolbar {
+  --background: #fffdf9;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  padding: 4px 10px;
+}
+
+.detail-actions ion-button {
+  flex: 1;
+  height: 46px;
+  font-weight: 700;
+}
+
+.alert-delete {
+  color: var(--ion-color-danger) !important;
+}
+
 /* ---------- Item card ---------- */
 .item-card {
   margin: 10px 14px;
