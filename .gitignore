@@ -1,2 +1,6 @@
 .superpowers/
 node_modules/
+
+# Local-only files
+.DS_Store
+BrewBin-Member1-conversation.pdf
