@@ -1,7 +1,4 @@
--- BrewBin database. Import this in phpMyAdmin (Import tab).
--- Online hosting: if your host already gave you a database, delete the
--- CREATE DATABASE and USE lines, select that database, then import.
--- Importing again resets all the data.
+
 
 CREATE DATABASE IF NOT EXISTS brewbin CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE brewbin;
