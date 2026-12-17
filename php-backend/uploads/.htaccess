@@ -1,0 +1,4 @@
+# Only images belong here. Never run scripts from this folder.
+<FilesMatch "\.(php|phtml|phar)$">
+  Require all denied
+</FilesMatch>

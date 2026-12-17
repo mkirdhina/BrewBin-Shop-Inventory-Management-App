@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <path d="M58 40h84l10 130a8 8 0 0 1-8 9H56a8 8 0 0 1-8-9z" fill="#d9822b"/>
+  <path d="M58 40h84l-6 18H64z" fill="#b86a1f"/>
+  <rect x="62" y="104" width="76" height="34" rx="6" fill="#b86a1f"/><text x="100" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" fill="#fff">THAI TEA</text>
+  <path d="M100 96c-16-6-14-26 4-30 3 14-1 24-4 30z" fill="#fff1df"/></svg>
