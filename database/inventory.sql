@@ -27,7 +27,7 @@ CREATE TABLE users (
 
 -- Demo login for the lecturer:  demo / brewbin2026
 INSERT INTO users (full_name, username, email, password_hash) VALUES
-  ('Demo Staff', 'demo', 'demo@brewbin.test', '$2y$10$Q5qNrE5bg/jvYHMdTCZ4iOTcg9FWFt/tVBP0KkIiw6CFIXLjSjEc6');
+  ('Staff', 'staff', 'demo@brewbin.test', '$2y$10$Q5qNrE5bg/jvYHMdTCZ4iOTcg9FWFt/tVBP0KkIiw6CFIXLjSjEc6');
 
 INSERT INTO inventory (item_id, item_name, category, quantity, unit, unit_price, date_received, image_path) VALUES
   (1, 'Jasmine Green Tea', 'Tea', 24, 'kg', 45.00, '2026-11-20', 'uploads/jasmine-tea.svg'),

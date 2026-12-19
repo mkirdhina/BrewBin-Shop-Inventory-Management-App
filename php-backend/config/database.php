@@ -3,7 +3,7 @@
 // Member 3: change these four to the values your online host gives you.
 const DB_HOST = '127.0.0.1';
 // XAMPP's MySQL is usually 3306. If you changed it (for example to 3307), put that number here.
-const DB_PORT = 3307;
+const DB_PORT = 3306;
 const DB_NAME = 'brewbin';
 const DB_USER = 'root';
 const DB_PASS = '';
