@@ -1,4 +1,6 @@
 // One place to point the app at the backend.
-// Member 3: set API_BASE_URL to the public PHP host and MOCK to false.
-export const API_BASE_URL = 'https://example.com/brewbin/api/';
-export const MOCK = true;
+// Local testing with XAMPP:
+export const API_BASE_URL = 'http://localhost/BrewBin-Shop-Inventory-Management-App/php-backend/api/';
+// After hosting online (Step 4), use your public link instead, ending with a slash:
+// export const API_BASE_URL = 'https://YOUR-HOST/php-backend/api/';
+export const MOCK = false;

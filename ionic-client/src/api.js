@@ -11,7 +11,7 @@
 //   Item: { item_id, item_name, category, quantity, unit, unit_price,
 //           date_received (YYYY-MM-DD), image_path, image_url }
 
-import { MOCK } from './config.js';
+import { API_BASE_URL, MOCK } from './config.js';
 import { SAMPLE_ITEMS, PLACEHOLDER_IMAGE } from './mock-data.js';
 
 export class ApiError extends Error {
@@ -40,6 +40,42 @@ function apiError(status, message) {
   const err = new ApiError(message ?? MESSAGES[status] ?? MESSAGES[500], status);
   if (status === 401) unauthorizedHandler?.(err);
   return err;
+}
+
+// ---------------------------------------------------------------------------
+// Real backend (used when MOCK = false in config.js)
+// ---------------------------------------------------------------------------
+// PHP replies { success, message, data }. We return `data`, or throw ApiError.
+// credentials: 'include' sends the PHP session cookie on EVERY request.
+async function realCall(endpoint, { method = 'GET', body, requiresLogin = true } = {}) {
+  let response;
+  try {
+    response = await fetch(API_BASE_URL + endpoint, { method, body, credentials: 'include' });
+  } catch {
+    throw apiError(0); // no internet, wrong URL, or blocked by CORS
+  }
+
+  let json = null;
+  try {
+    json = await response.json();
+  } catch {
+    // The server sent something that is not JSON (e.g. an HTML error page).
+  }
+
+  if (!response.ok || !json || json.success === false) {
+    const status = response.ok ? 500 : response.status;
+    // A 401 from login.php means "wrong password", not "session ended", so don't redirect.
+    if (status === 401 && !requiresLogin) throw new ApiError(json?.message ?? 'Wrong username or password', 401);
+    throw apiError(status, json?.message);
+  }
+  return json.data;
+}
+
+/** Plain form fields (PHP reads them from $_POST). */
+function formBody(fields) {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(fields)) data.append(key, value);
+  return data;
 }
 
 // ---------------------------------------------------------------------------
@@ -117,6 +153,7 @@ function imageFrom(formData) {
 // ---------------------------------------------------------------------------
 
 export async function login(username, password) {
+  if (!MOCK) return realCall('login.php', { method: 'POST', body: formBody({ username, password }), requiresLogin: false });
   // TODO Member 3: real fetch POST API_BASE_URL + 'login.php' (form fields: username, password)
   return mockCall(() => {
     const user = findUser(username);
@@ -130,6 +167,7 @@ export async function login(username, password) {
 }
 
 export async function register({ full_name, username, email, password }) {
+  if (!MOCK) return realCall('register.php', { method: 'POST', body: formBody({ full_name, username, email, password }), requiresLogin: false });
   // TODO Member 3: real fetch POST API_BASE_URL + 'register.php'
   // (form fields: full_name, username, email, password; 409 if the username is taken)
   return mockCall(() => {
@@ -140,6 +178,7 @@ export async function register({ full_name, username, email, password }) {
 }
 
 export async function resetPassword({ username, email, password }) {
+  if (!MOCK) return realCall('reset_password.php', { method: 'POST', body: formBody({ username, email, new_password: password }), requiresLogin: false });
   // TODO Member 3: real fetch POST API_BASE_URL + 'reset_password.php'
   // (form fields: username, email, new_password; 404 if they don't match one account)
   return mockCall(() => {
@@ -150,6 +189,7 @@ export async function resetPassword({ username, email, password }) {
 }
 
 export async function logout() {
+  if (!MOCK) return realCall('logout.php', { method: 'POST', requiresLogin: false });
   // TODO Member 3: real fetch POST API_BASE_URL + 'logout.php'
   return mockCall(() => {
     state.loggedIn = false;
@@ -157,11 +197,13 @@ export async function logout() {
 }
 
 export async function getItems() {
+  if (!MOCK) return realCall('get_items.php');
   // TODO Member 3: real fetch GET API_BASE_URL + 'get_items.php'
   return mockCall(() => copy(state.items));
 }
 
 export async function searchItems(term) {
+  if (!MOCK) return realCall('search_items.php?q=' + encodeURIComponent(term));
   // TODO Member 3: real fetch GET API_BASE_URL + 'search_items.php?q=' + encodeURIComponent(term)
   // (PHP: WHERE item_name LIKE CONCAT('%', ?, '%') with a prepared statement)
   return mockCall(() => {
@@ -171,12 +213,14 @@ export async function searchItems(term) {
 }
 
 export async function filterItems(start, end) {
+  if (!MOCK) return realCall('filter_items.php?start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end));
   // TODO Member 3: real fetch GET API_BASE_URL + 'filter_items.php?start=YYYY-MM-DD&end=YYYY-MM-DD'
   // (PHP: WHERE date_received BETWEEN ? AND ?)
   return mockCall(() => copy(state.items.filter((i) => i.date_received >= start && i.date_received <= end)));
 }
 
 export async function addItem(formData) {
+  if (!MOCK) return realCall('add_item.php', { method: 'POST', body: formData });
   // TODO Member 3: real fetch POST API_BASE_URL + 'add_item.php' (multipart FormData, file field 'image')
   return mockCall(() => {
     const item = {
@@ -192,6 +236,7 @@ export async function addItem(formData) {
 }
 
 export async function updateItem(id, formData) {
+  if (!MOCK) return realCall('update_item.php', { method: 'POST', body: formData });
   // TODO Member 3: real fetch POST API_BASE_URL + 'update_item.php' (multipart FormData incl. item_id; 'image' optional)
   return mockCall(() => {
     const index = findIndex(id);
@@ -202,6 +247,7 @@ export async function updateItem(id, formData) {
 }
 
 export async function deleteItem(id) {
+  if (!MOCK) return realCall('delete_item.php', { method: 'POST', body: formBody({ item_id: id }) });
   // TODO Member 3: real fetch POST API_BASE_URL + 'delete_item.php' (form field: item_id)
   return mockCall(() => {
     state.items.splice(findIndex(id), 1);
