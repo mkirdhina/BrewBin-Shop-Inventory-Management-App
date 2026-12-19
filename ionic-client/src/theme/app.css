@@ -539,8 +539,9 @@ ion-modal {
 /* ---------- Item detail ---------- */
 .detail-img {
   display: block;
-  width: calc(100% - 28px);
-  margin: 6px 14px 0;
+  width: 240px;
+  max-width: calc(100% - 28px);
+  margin: 12px auto 0;
   border-radius: 14px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
