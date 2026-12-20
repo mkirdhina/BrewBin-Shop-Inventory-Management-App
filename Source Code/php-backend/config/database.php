@@ -12,7 +12,7 @@ const DB_PASS = 'GengHebat2026';
 const ALLOW_REGISTER = true;
 
 // The lecturer's account. Its password cannot be changed with Forgot password.
-const DEMO_USERNAME = 'demo';
+const DEMO_USERNAME = 'staff';
 
 function db(): PDO
 {
