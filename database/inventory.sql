@@ -1,8 +1,4 @@
 
-
-CREATE DATABASE IF NOT EXISTS brewbin CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE brewbin;
-
 DROP TABLE IF EXISTS inventory;
 DROP TABLE IF EXISTS users;
 

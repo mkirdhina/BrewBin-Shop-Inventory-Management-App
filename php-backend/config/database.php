@@ -4,9 +4,9 @@
 const DB_HOST = '127.0.0.1';
 // XAMPP's MySQL is usually 3306. If you changed it (for example to 3307), put that number here.
 const DB_PORT = 3306;
-const DB_NAME = 'brewbin';
-const DB_USER = 'root';
-const DB_PASS = '';
+const DB_NAME = 'jbduesvi_brewbin';
+const DB_USER = 'jbduesvi_brewbin';
+const DB_PASS = 'GengHebat2026';
 
 // Set to false to stop new people from registering (everyone who registers is an admin).
 const ALLOW_REGISTER = true;
